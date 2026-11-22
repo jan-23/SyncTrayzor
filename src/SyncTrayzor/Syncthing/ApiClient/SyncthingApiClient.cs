@@ -153,5 +153,19 @@ namespace SyncTrayzor.Syncthing.ApiClient
         {
             return api.FetchNeedAsync(folderId, page, perPage, cancellationToken);
         }
+
+        public async Task<Dictionary<string, List<FileVersion>>> FetchFileVersionsAsync(string folderId, CancellationToken cancellationToken)
+        {
+            var versions = await api.FetchFileVersionsAsync(folderId, cancellationToken);
+            logger.Debug("Fetched versions of {0} files in folder {1}", versions?.Count ?? 0, folderId);
+            return versions ?? new Dictionary<string, List<FileVersion>>();
+        }
+
+        public async Task<Dictionary<string, string>> RestoreFileVersionsAsync(string folderId, Dictionary<string, DateTimeOffset> versions)
+        {
+            logger.Debug("Restoring versions in folder {0}: {1}", folderId, String.Join(", ", versions));
+            var errors = await api.RestoreFileVersionsAsync(folderId, versions);
+            return errors ?? new Dictionary<string, string>();
+        }
     }
 }

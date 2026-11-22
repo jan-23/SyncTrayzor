@@ -216,6 +216,9 @@ Deleting a placeholder is harmless: it's ignored, so nothing happens on other de
 Files you put into a placeholder aren't synced (it's ignored), until you download the subfolder again.
 New subfolders created on other devices are synced to this device as usual: you choose which subfolders not to keep, rather than which ones to keep.
 
+**Restore older versions.** Right-click a single file or folder and choose SyncTrayzor -> "Syncthing versions..." to list the older versions which [file versioning](https://docs.syncthing.net/users/versioning.html) kept of it (for a folder, of everything in it, including deleted files), and to restore them.
+Restoring keeps the current file as a version, so it can be undone. Versions only exist if versioning is enabled for the Syncthing folder.
+
 The right-click menu also lets you pause or resume a Syncthing folder and rescan items. On Windows 11, it's under "Show more options".
 
 **Status icons.** These need the "Show sync status icons in Windows Explorer" option of the installer, and Explorer to be restarted (or sign out and in again).

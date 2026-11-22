@@ -693,6 +693,15 @@ namespace SyncTrayzor.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Syncthing versions....
+        /// </summary>
+        public static string ExplorerMenu_Versions {
+            get {
+                return ResourceManager.GetString("ExplorerMenu_Versions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Downloading.
         /// </summary>
         public static string FileTranfersTrayView_Header_Downloading {
@@ -780,6 +789,179 @@ namespace SyncTrayzor.Properties {
         public static string FileTransfersTrayView_PathDetails {
             get {
                 return ResourceManager.GetString("FileTransfersTrayView_PathDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        public static string FileVersionsView_Button_Refresh {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Button_Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore.
+        /// </summary>
+        public static string FileVersionsView_Button_Restore {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Button_Restore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show in Folder.
+        /// </summary>
+        public static string FileVersionsView_Button_ShowInFolder {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Button_ShowInFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore the version of "{0}" archived on {1}?
+        ///
+        ///The current file is replaced. Syncthing keeps it as a version, so you can undo this..
+        /// </summary>
+        public static string FileVersionsView_ConfirmRestore_Message {
+            get {
+                return ResourceManager.GetString("FileVersionsView_ConfirmRestore_Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore Version.
+        /// </summary>
+        public static string FileVersionsView_ConfirmRestore_Title {
+            get {
+                return ResourceManager.GetString("FileVersionsView_ConfirmRestore_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current file: modified {0}, {1}.
+        /// </summary>
+        public static string FileVersionsView_CurrentFile {
+            get {
+                return ResourceManager.GetString("FileVersionsView_CurrentFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file does not exist at the moment..
+        /// </summary>
+        public static string FileVersionsView_CurrentFileMissing {
+            get {
+                return ResourceManager.GetString("FileVersionsView_CurrentFileMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Syncthing folder: {0} ({1}).
+        /// </summary>
+        public static string FileVersionsView_Folder {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Folder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File.
+        /// </summary>
+        public static string FileVersionsView_Header_File {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Header_File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last Modified.
+        /// </summary>
+        public static string FileVersionsView_Header_ModTime {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Header_ModTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Size.
+        /// </summary>
+        public static string FileVersionsView_Header_Size {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Header_Size", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Archived.
+        /// </summary>
+        public static string FileVersionsView_Header_VersionTime {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Header_VersionTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to load versions: {0}.
+        /// </summary>
+        public static string FileVersionsView_LoadFailed {
+            get {
+                return ResourceManager.GetString("FileVersionsView_LoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading versions....
+        /// </summary>
+        public static string FileVersionsView_Loading {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Syncthing has no older versions of this item. Versions are only kept if file versioning is enabled for the folder..
+        /// </summary>
+        public static string FileVersionsView_NoVersions {
+            get {
+                return ResourceManager.GetString("FileVersionsView_NoVersions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to restore "{0}": {1}.
+        /// </summary>
+        public static string FileVersionsView_RestoreFailed_Message {
+            get {
+                return ResourceManager.GetString("FileVersionsView_RestoreFailed_Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore Failed.
+        /// </summary>
+        public static string FileVersionsView_RestoreFailed_Title {
+            get {
+                return ResourceManager.GetString("FileVersionsView_RestoreFailed_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Syncthing is not running. Start Syncthing, then click Refresh..
+        /// </summary>
+        public static string FileVersionsView_SyncthingNotRunning {
+            get {
+                return ResourceManager.GetString("FileVersionsView_SyncthingNotRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Syncthing versions of {0}.
+        /// </summary>
+        public static string FileVersionsView_Title {
+            get {
+                return ResourceManager.GetString("FileVersionsView_Title", resourceCulture);
             }
         }
         

@@ -4,6 +4,7 @@ using SyncTrayzor.Localization;
 using SyncTrayzor.NotifyIcon;
 using SyncTrayzor.Pages.SelectiveSync;
 using SyncTrayzor.Properties;
+using SyncTrayzor.Services.FileVersions;
 using SyncTrayzor.Syncthing;
 using System;
 using System.Collections.Generic;
@@ -40,6 +41,7 @@ namespace SyncTrayzor.Services.ExplorerIntegration
         public const string VerbDownload = "synctrayzor.download";
         public const string VerbChoose = "synctrayzor.choose";
         public const string VerbOpen = "synctrayzor.open";
+        public const string VerbVersions = "synctrayzor.versions";
 
         // Building the menu must be quick, as Explorer waits for it
         private static readonly TimeSpan ignoresLoadTimeout = TimeSpan.FromMilliseconds(400);
@@ -51,6 +53,7 @@ namespace SyncTrayzor.Services.ExplorerIntegration
         private readonly IApplicationWindowState windowState;
         private readonly IWindowManager windowManager;
         private readonly Func<SelectiveSyncViewModel> selectiveSyncViewModelFactory;
+        private readonly IFileVersionsLauncher fileVersionsLauncher;
 
         public ExplorerCommandHandler(
             ISyncthingManager syncthingManager,
@@ -59,7 +62,8 @@ namespace SyncTrayzor.Services.ExplorerIntegration
             INotifyIconManager notifyIconManager,
             IApplicationWindowState windowState,
             IWindowManager windowManager,
-            Func<SelectiveSyncViewModel> selectiveSyncViewModelFactory)
+            Func<SelectiveSyncViewModel> selectiveSyncViewModelFactory,
+            IFileVersionsLauncher fileVersionsLauncher)
         {
             this.syncthingManager = syncthingManager;
             this.statusService = statusService;
@@ -68,6 +72,7 @@ namespace SyncTrayzor.Services.ExplorerIntegration
             this.windowState = windowState;
             this.windowManager = windowManager;
             this.selectiveSyncViewModelFactory = selectiveSyncViewModelFactory;
+            this.fileVersionsLauncher = fileVersionsLauncher;
         }
 
         public async Task<IReadOnlyList<ExplorerMenuItem>> GetMenuAsync(IReadOnlyList<string> paths, bool isBackground, CancellationToken cancellationToken)
@@ -114,6 +119,10 @@ namespace SyncTrayzor.Services.ExplorerIntegration
                 items.Add(new ExplorerMenuItem(VerbRescan, Resources.ExplorerMenu_Rescan));
             }
             // A mix of folder roots and items inside folders, or a paused folder: only offer to open SyncTrayzor
+
+            // For a folder this also lists the versions of files deleted from it
+            if (folderPaths.Count == 1)
+                items.Add(new ExplorerMenuItem(VerbVersions, Resources.ExplorerMenu_Versions));
 
             items.Add(new ExplorerMenuItem(VerbOpen, Resources.ExplorerMenu_Open));
             return items;
@@ -190,6 +199,11 @@ namespace SyncTrayzor.Services.ExplorerIntegration
                         vm.Directory = directory;
                         windowManager.ShowWindow(vm);
                     });
+                    break;
+
+                case VerbVersions:
+                    if (folderPaths.Count == 1)
+                        Execute.OnUIThread(() => fileVersionsLauncher.Show(paths[0], folderPaths[0]));
                     break;
 
                 default:

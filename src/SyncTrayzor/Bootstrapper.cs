@@ -26,6 +26,7 @@ using System.Reflection;
 using SyncTrayzor.Localization;
 using SyncTrayzor.Services.Ipc;
 using SyncTrayzor.Services.ExplorerIntegration;
+using SyncTrayzor.Services.FileVersions;
 using System.Net;
 using System.Runtime.Versioning;
 using System.Windows.Media;
@@ -88,6 +89,7 @@ namespace SyncTrayzor
             builder.Bind<IRemovalJournal>().To<RemovalJournal>().InSingletonScope();
             builder.Bind<IContextMenuRegistrar>().To<ContextMenuRegistrar>().InSingletonScope();
             builder.Bind<IExplorerIntegrationManager>().To<ExplorerIntegrationManager>().InSingletonScope();
+            builder.Bind<IFileVersionsLauncher>().To<FileVersionsLauncher>().InSingletonScope();
 
             if (AppSettings.Instance.Variant == SyncTrayzorVariant.Installed)
                 builder.Bind<IUpdateVariantHandler>().To<InstalledUpdateVariantHandler>();

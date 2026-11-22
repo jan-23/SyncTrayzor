@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Optional Windows Explorer integration: choose which subfolders are kept on this device (removing them here safely, while other devices keep them), pause or resume folders from the context menu, and overlay icons showing whether items are up to date, syncing, not synced here or failed to sync. Removing subfolders needs a Syncthing release newer than v2.1.7, which doesn't exist yet
+- "Syncthing versions..." in the Explorer context menu: list and restore the versions kept by Syncthing's file versioning
 
 ## [2.2.0] - 2026-07-18
 

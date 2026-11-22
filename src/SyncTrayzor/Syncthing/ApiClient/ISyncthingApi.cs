@@ -1,4 +1,5 @@
 ﻿using RestEase;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -69,5 +70,11 @@ namespace SyncTrayzor.Syncthing.ApiClient
 
         [Get("/rest/db/need")]
         Task<FolderNeed> FetchNeedAsync(string folder, int page, int perpage, CancellationToken cancellationToken);
+
+        [Get("/rest/folder/versions")]
+        Task<Dictionary<string, List<FileVersion>>> FetchFileVersionsAsync(string folder, CancellationToken cancellationToken);
+
+        [Post("/rest/folder/versions")]
+        Task<Dictionary<string, string>> RestoreFileVersionsAsync(string folder, [Body] Dictionary<string, DateTimeOffset> versions);
     }
 }

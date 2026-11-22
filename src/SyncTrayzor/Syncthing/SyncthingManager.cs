@@ -70,6 +70,8 @@ namespace SyncTrayzor.Syncthing
         Task<IReadOnlyList<TreeEntry>> BrowseDirectoriesAsync(string folderId, string prefix, CancellationToken cancellationToken);
         string LocalDeviceId { get; }
         Task<IReadOnlyList<string>> FetchNeededItemsAsync(string folderId, int maxItems, CancellationToken cancellationToken);
+        Task<Dictionary<string, List<FileVersion>>> FetchFileVersionsAsync(string folderId, CancellationToken cancellationToken);
+        Task<Dictionary<string, string>> RestoreFileVersionsAsync(string folderId, Dictionary<string, DateTimeOffset> versions);
     }
 
     public class SyncthingManager : ISyncthingManager
@@ -380,6 +382,16 @@ namespace SyncTrayzor.Syncthing
                     items.AddRange(list.Select(x => x.Name));
             }
             return items;
+        }
+
+        public Task<Dictionary<string, List<FileVersion>>> FetchFileVersionsAsync(string folderId, CancellationToken cancellationToken)
+        {
+            return RequireApiClient().FetchFileVersionsAsync(folderId, cancellationToken);
+        }
+
+        public Task<Dictionary<string, string>> RestoreFileVersionsAsync(string folderId, Dictionary<string, DateTimeOffset> versions)
+        {
+            return RequireApiClient().RestoreFileVersionsAsync(folderId, versions);
         }
 
         private void SetState(SyncthingState state)

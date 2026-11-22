@@ -1243,4 +1243,76 @@ SyncTrayzor first checks that your other devices have every file. Then the files
     <value>Removing "{0}" didn't finish, and it isn't synced to this device at the moment. Use "Download to this device" to sync it again.</value>
     <comment>{0} is the folder name</comment>
   </data>
+  <data name="ExplorerMenu_Versions" xml:space="preserve">
+    <value>Syncthing versions...</value>
+    <comment>Explorer context menu item, opens a window listing the older versions which Syncthing's file versioning kept of the selected file or folder</comment>
+  </data>
+  <data name="FileVersionsView_Title" xml:space="preserve">
+    <value>Syncthing versions of {0}</value>
+    <comment>Title of the file versions window. {0}: file or folder name</comment>
+  </data>
+  <data name="FileVersionsView_Folder" xml:space="preserve">
+    <value>Syncthing folder: {0} ({1})</value>
+    <comment>{0}: Syncthing folder label, {1}: folder path</comment>
+  </data>
+  <data name="FileVersionsView_CurrentFile" xml:space="preserve">
+    <value>Current file: modified {0}, {1}</value>
+    <comment>{0}: modification date, {1}: file size</comment>
+  </data>
+  <data name="FileVersionsView_CurrentFileMissing" xml:space="preserve">
+    <value>The file does not exist at the moment.</value>
+    <comment>Shown in the file versions window when the file was deleted</comment>
+  </data>
+  <data name="FileVersionsView_Loading" xml:space="preserve">
+    <value>Loading versions...</value>
+  </data>
+  <data name="FileVersionsView_SyncthingNotRunning" xml:space="preserve">
+    <value>Syncthing is not running. Start Syncthing, then click Refresh.</value>
+    <comment>"Refresh" should match FileVersionsView_Button_Refresh</comment>
+  </data>
+  <data name="FileVersionsView_NoVersions" xml:space="preserve">
+    <value>Syncthing has no older versions of this item. Versions are only kept if file versioning is enabled for the folder.</value>
+  </data>
+  <data name="FileVersionsView_LoadFailed" xml:space="preserve">
+    <value>Unable to load versions: {0}</value>
+    <comment>{0}: error message</comment>
+  </data>
+  <data name="FileVersionsView_Header_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="FileVersionsView_Header_VersionTime" xml:space="preserve">
+    <value>Archived</value>
+    <comment>Column header: when this version was replaced or deleted</comment>
+  </data>
+  <data name="FileVersionsView_Header_ModTime" xml:space="preserve">
+    <value>Last Modified</value>
+  </data>
+  <data name="FileVersionsView_Header_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="FileVersionsView_Button_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="FileVersionsView_Button_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="FileVersionsView_Button_ShowInFolder" xml:space="preserve">
+    <value>Show in Folder</value>
+  </data>
+  <data name="FileVersionsView_ConfirmRestore_Title" xml:space="preserve">
+    <value>Restore Version</value>
+  </data>
+  <data name="FileVersionsView_ConfirmRestore_Message" xml:space="preserve">
+    <value>Restore the version of "{0}" archived on {1}?
+
+The current file is replaced. Syncthing keeps it as a version, so you can undo this.</value>
+    <comment>{0}: file path within the folder, {1}: date</comment>
+  </data>
+  <data name="FileVersionsView_RestoreFailed_Title" xml:space="preserve">
+    <value>Restore Failed</value>
+  </data>
+  <data name="FileVersionsView_RestoreFailed_Message" xml:space="preserve">
+    <value>Unable to restore "{0}": {1}</value>
+    <comment>{0}: file path within the folder, {1}: error message</comment>
+  </data>
 </root>
