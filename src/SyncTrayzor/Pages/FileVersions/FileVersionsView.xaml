@@ -1,0 +1,65 @@
+<Window x:Class="SyncTrayzor.Pages.FileVersions.FileVersionsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SyncTrayzor.Pages.FileVersions"
+        xmlns:s="https://github.com/canton7/Stylet"
+        xmlns:l="clr-namespace:SyncTrayzor.Localization"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance local:FileVersionsViewModel}"
+        Height="450" Width="750"
+        MinHeight="300" MinWidth="450"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="{x:Static l:Localizer.FlowDirection}">
+    <DockPanel Margin="10">
+        <TextBlock DockPanel.Dock="Top" FontWeight="Bold" TextTrimming="CharacterEllipsis" Text="{Binding TargetPath}" ToolTip="{Binding TargetPath}"/>
+        <TextBlock DockPanel.Dock="Top" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" Text="{Binding FolderDisplay}"/>
+        <TextBlock DockPanel.Dock="Top" Margin="0,3,0,0" Text="{Binding CurrentFileDisplay}"
+                   Visibility="{Binding CurrentFileDisplay, Converter={x:Static s:BoolToVisibilityConverter.Instance}}"/>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Padding="7,2"
+                    Command="{s:Action ShowInFolder}" Content="{l:Loc FileVersionsView_Button_ShowInFolder}"/>
+            <Button DockPanel.Dock="Left" Margin="10,0,0,0" Padding="7,2"
+                    Command="{s:Action Reload}" Content="{l:Loc FileVersionsView_Button_Refresh}"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource DialogButton}" IsCancel="True"
+                    Command="{s:Action Close}" Content="{l:Loc Generic_Dialog_Close}"/>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Top" Margin="0,10,0,0"
+                   Visibility="{Binding HasStatusMessage, Converter={x:Static s:BoolToVisibilityConverter.Instance}}">
+            <ProgressBar DockPanel.Dock="Right" Width="80" Height="10" Margin="10,0,0,0" IsIndeterminate="True"
+                         Visibility="{Binding IsLoading, Converter={x:Static s:BoolToVisibilityConverter.Instance}}"/>
+            <TextBlock TextWrapping="Wrap" Text="{Binding StatusMessage}"/>
+        </DockPanel>
+
+        <ListView Margin="0,10,0,0" ItemsSource="{Binding Versions}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{l:Loc FileVersionsView_Header_File}" Width="250">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayPath}" ToolTip="{Binding DisplayPath}" TextTrimming="CharacterEllipsis"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{l:Loc FileVersionsView_Header_VersionTime}" DisplayMemberBinding="{Binding VersionTimeDisplay}" Width="130"/>
+                    <GridViewColumn Header="{l:Loc FileVersionsView_Header_ModTime}" DisplayMemberBinding="{Binding ModTimeDisplay}" Width="130"/>
+                    <GridViewColumn Header="{l:Loc FileVersionsView_Header_Size}" DisplayMemberBinding="{Binding Size}" Width="80"/>
+                    <GridViewColumn>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Padding="5,0"
+                                        Command="{s:Action Restore}"
+                                        CommandParameter="{Binding}"
+                                        Content="{l:Loc FileVersionsView_Button_Restore}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>

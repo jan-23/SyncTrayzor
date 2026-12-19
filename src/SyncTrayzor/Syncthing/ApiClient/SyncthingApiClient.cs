@@ -121,5 +121,51 @@ namespace SyncTrayzor.Syncthing.ApiClient
             logger.Debug("Resuming device {0}", deviceId);
             return api.ResumeDeviceAsync(deviceId);
         }
+
+        public Task SetFolderPausedAsync(string folderId, bool paused)
+        {
+            logger.Debug("Setting folder {0} paused: {1}", folderId, paused);
+            return api.PatchFolderAsync(folderId, new { paused });
+        }
+
+        public Task<Ignores> FetchIgnoresAsync(string folderId, CancellationToken cancellationToken)
+        {
+            return api.FetchIgnoresAsync(folderId, cancellationToken);
+        }
+
+        public Task SetIgnoresAsync(string folderId, IEnumerable<string> lines, CancellationToken cancellationToken)
+        {
+            logger.Debug("Setting ignore patterns for folder {0}", folderId);
+            return api.SetIgnoresAsync(folderId, new Ignores() { Lines = new List<string>(lines) }, cancellationToken);
+        }
+
+        public Task<DbFile> FetchFileAsync(string folderId, string file, CancellationToken cancellationToken)
+        {
+            return api.FetchFileAsync(folderId, file, cancellationToken);
+        }
+
+        public Task<List<TreeEntry>> BrowseDirectoriesAsync(string folderId, string prefix, CancellationToken cancellationToken)
+        {
+            // levels=0: only the direct children of prefix
+            return api.BrowseAsync(folderId, prefix, 0, "true", cancellationToken);
+        }
+        public Task<FolderNeed> FetchNeedAsync(string folderId, int page, int perPage, CancellationToken cancellationToken)
+        {
+            return api.FetchNeedAsync(folderId, page, perPage, cancellationToken);
+        }
+
+        public async Task<Dictionary<string, List<FileVersion>>> FetchFileVersionsAsync(string folderId, CancellationToken cancellationToken)
+        {
+            var versions = await api.FetchFileVersionsAsync(folderId, cancellationToken);
+            logger.Debug("Fetched versions of {0} files in folder {1}", versions?.Count ?? 0, folderId);
+            return versions ?? new Dictionary<string, List<FileVersion>>();
+        }
+
+        public async Task<Dictionary<string, string>> RestoreFileVersionsAsync(string folderId, Dictionary<string, DateTimeOffset> versions)
+        {
+            logger.Debug("Restoring versions in folder {0}: {1}", folderId, String.Join(", ", versions));
+            var errors = await api.RestoreFileVersionsAsync(folderId, versions);
+            return errors ?? new Dictionary<string, string>();
+        }
     }
 }
